@@ -9,7 +9,12 @@
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "This app needs access to location when open.",
+        "NSLocationAlwaysAndWhenInUseUsageDescription": "This app needs access to location for tracking riders.",
+        "NSLocationAlwaysUsageDescription": "This app needs access to location for background tracking."
+      }
     },
     "android": {
       "adaptiveIcon": {
@@ -19,7 +24,18 @@
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
       "edgeToEdgeEnabled": true,
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "permissions": [
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_BACKGROUND_LOCATION"
+      ],
+      "package": "com.asifahammednishst.iotapp",
+      "config": {
+        "googleMaps": {
+          "apiKey": "AIzaSyC9LAZCg0o_1MBFDbR0T8aEzuVTsDNgbQM"
+        }
+      }
     },
     "web": {
       "output": "static",
@@ -37,6 +53,16 @@
           "dark": {
             "backgroundColor": "#000000"
           }
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationAlwaysAndWhenInUsePermission": "This app needs access to location for tracking riders.",
+          "locationAlwaysPermission": "This app needs access to location for background tracking.",
+          "locationWhenInUsePermission": "This app needs access to location when open.",
+          "isAndroidBackgroundLocationEnabled": true,
+          "isAndroidForegroundServiceEnabled": true
         }
       ]
     ],
